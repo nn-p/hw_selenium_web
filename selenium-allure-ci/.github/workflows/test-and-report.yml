@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r selenium-allure-ci/requirements.txt
 
       - name: Install Allure CLI
         run: |
@@ -46,7 +46,7 @@ jobs:
         run: |
           # GITHUB_ACTIONS=true устанавливается автоматически, но можно продублировать для явности
           export GITHUB_ACTIONS=true
-          pytest tests/ --alluredir=allure-results
+          pytest selenium-allure-ci/tests/ --alluredir=allure-results
         continue-on-error: true # Позволяет сгенерировать отчёт, даже если тест упал
 
       - name: Generate Allure report
